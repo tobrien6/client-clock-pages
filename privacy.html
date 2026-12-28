@@ -93,7 +93,8 @@
           </li>
           <li>
             The timer stores clients, projects, entry IDs, start and finish
-            times, local time offsets, billable status and optional USD rates
+            times, local time offsets, the browser’s time zone when you start
+            a timer, billable status and optional USD rates
             for billable work. Closing the panel or tab leaves the timer
             running. The elapsed time bar hides client names and rates.
           </li>
@@ -130,7 +131,8 @@
         <h2>Billing and account access</h2>
         <p>
           The standalone preview and development simulator make no payment
-          requests. The free offline extension has no billing connection.
+          requests. The separate offline build has no billing connection.
+          The Chrome Web Store build offers optional billing from the Free plan.
         </p>
         <p>
           In the Chrome extension, checkout, purchase recovery and subscription
@@ -149,8 +151,10 @@
           under their own policies and applicable obligations. Client Clock
           keeps a device credential and the returned account status, including
           an email address and expiration time when available, in local
-          extension storage. Opening the extension or returning to it after
-          connecting an account can trigger a status check. Those checks send
+          extension storage. Once you start a hosted account action, Client
+          Clock can check access when you open or return to the extension,
+          reconnect to the internet and periodically while the app is visible.
+          This can happen even if you leave checkout unfinished. Those checks send
           the credential to ExtensionPay. They do not send time logs, client
           names, rates or saved formats.
         </p>
