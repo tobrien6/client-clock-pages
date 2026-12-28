@@ -1,0 +1,282 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      name="description"
+      content="Turn time logs into client timesheets. Match billing codes, check rounding and export CSV, Excel or PDF. Try a fictional week in your browser."
+    />
+    <title>Client Clock · Turn time logs into client timesheets</title>
+    <link rel="icon" href="./mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+    <script src="./compare.js" defer></script>
+    <link
+      rel="canonical"
+      href="https://tobrien6.github.io/client-clock-pages/"
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Client Clock · Turn time logs into client timesheets"
+    />
+    <meta
+      property="og:description"
+      content="Turn your time log into a client timesheet. Trace every hour, check billing codes and export reviewed rows from Chrome."
+    />
+    <meta
+      property="og:url"
+      content="https://tobrien6.github.io/client-clock-pages/"
+    />
+    <meta
+      property="og:image"
+      content="https://tobrien6.github.io/client-clock-pages/preview.png"
+    />
+    <meta property="og:image:alt" content="Client Clock by Atlas Software" />
+    <meta name="theme-color" content="#5442b7" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrapper">
+      <header>
+        <a class="brand" href="./index.html"
+          ><img src="./mark.svg" alt="" width="34" height="34" />Client Clock</a
+        >
+        <nav aria-label="Main">
+          <a href="#plans">Plans</a><a href="./support.html">Help</a
+          ><a href="./privacy.html">Privacy</a>
+        </nav>
+      </header>
+      <main id="main">
+        <section class="hero" aria-labelledby="hero">
+          <div>
+            <h1 id="hero">Your hours,<br />in their format.</h1>
+            <p>
+              Turn a time log into a client timesheet in Chrome. Match the
+              billing codes, trace each hour and reuse the layout next week.
+            </p>
+            <div class="actions">
+              <a class="cta" href="./support.html#sample"
+                >Walk through a sample</a
+              ><a href="#plans">Free and Pro</a>
+            </div>
+            <small
+              >Chrome extension · Pre-release preview by Atlas Software</small
+            >
+          </div>
+          <figure
+            class="sheet"
+            id="example"
+            data-mode="after"
+            aria-label="Interactive example of a corrected timesheet"
+          >
+            <div class="sheet-head">
+              <div>
+                <h2>Northline</h2>
+                <small>Dec 7–11, 2026 · Sample</small>
+              </div>
+              <div
+                class="tabs"
+                role="group"
+                aria-label="Compare revisions"
+                hidden
+              >
+                <button value="before" type="button" aria-pressed="false">
+                  Original
+                </button>
+                <button value="after" type="button" aria-pressed="true">
+                  Corrected
+                </button>
+              </div>
+            </div>
+            <table aria-label="Northline weekly timesheet">
+              <thead>
+                <tr>
+                  <th scope="col">Day</th>
+                  <th scope="col">Work</th>
+                  <th scope="col">Code</th>
+                  <th scope="col">Hours</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>Mon</td>
+                  <td>Research</td>
+                  <td>UX-04</td>
+                  <td>
+                    <button
+                      class="hour"
+                      type="button"
+                      aria-label="Trace Monday’s 1.00 hour"
+                      aria-expanded="false"
+                      aria-controls="entries"
+                    >
+                      1.00
+                    </button>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Tue</td>
+                  <td>Build</td>
+                  <td>DEV-12</td>
+                  <td>2.25</td>
+                </tr>
+                <tr class="changed">
+                  <td>Wed</td>
+                  <td>Build</td>
+                  <td>DEV-12</td>
+                  <td>
+                    <span>+18 min</span
+                    ><b data-before="1.20" data-after="1.50">1.50</b>
+                  </td>
+                </tr>
+                <tr>
+                  <td>Thu</td>
+                  <td>Research</td>
+                  <td>UX-04</td>
+                  <td>1.75</td>
+                </tr>
+                <tr class="changed">
+                  <td>Fri</td>
+                  <td>Handoff</td>
+                  <td>OPS-08</td>
+                  <td>
+                    <span>−18 min</span
+                    ><b data-before="1.30" data-after="1.00">1.00</b>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+            <div class="total">Total hours <strong>7.50</strong></div>
+            <div hidden id="entries" class="entries">
+              <b>Monday · Research</b>
+              <p>09:00, 10:00 and 11:00 · 20 minutes each</p>
+              <p>60 minutes total ÷ 60 = 1.00 hour</p>
+            </div>
+            <figcaption aria-live="polite">
+              18 minutes moved from Friday to Wednesday. The total stayed at
+              7.50 hours.
+            </figcaption>
+          </figure>
+        </section>
+        <section class="recap">
+          <div>
+            <h2>Start next week with the right columns.</h2>
+            <a href="./northline.csv" download="Northline-original.csv"
+              >Download the original sample CSV</a
+            >
+          </div>
+          <div>
+            <section>
+              <h3>Keep your tracker</h3>
+              <p>
+                Choose a detailed CSV or TSV, paste spreadsheet rows or start a
+                timer. Check the client, dates and billing status. Return to a
+                client in the same log without losing your exclusions.
+              </p>
+            </section>
+            <section>
+              <h3>See what made the cut</h3>
+              <p>
+                Review overlapping entries, missing codes and rounding changes.
+                In the extension, select Monday’s 1.00 hour in the sample to see
+                the three 20-minute entries behind it.
+              </p>
+            </section>
+            <section>
+              <h3>Use your client’s workflow</h3>
+              <p>
+                Match the client’s headings. Copy a whole table or one row at a
+                time, download CSV or Excel, or print to PDF. You decide where
+                to send it.
+              </p>
+            </section>
+          </div>
+        </section>
+        <section class="faq" id="plans" aria-label="Plans and common questions">
+          <div>
+            <h2>One saved format is free.</h2>
+            <p class="intro">
+              Check hours and export as often as you need. Compare Original and
+              Corrected in the <a href="#example">Northline example</a> to see
+              what changed.
+            </p>
+          </div>
+          <div>
+            <details open>
+              <summary>What does Pro add?</summary>
+              <p>
+                Save a format for each client and compare revisions of the same
+                timesheet. Client Clock Pro is an optional subscription from
+                Atlas Software for US$9 per month. It renews monthly until
+                canceled. <a href="./terms.html">See billing and refunds</a>.
+              </p>
+            </details>
+            <details>
+              <summary>Can I use my current time tracker?</summary>
+              <p>
+                Use a detailed CSV or TSV export or paste rows with headings.
+                Include dates and durations or start and end times for one
+                person. You can map custom billing statuses and reuse those
+                choices. See
+                <a href="./support.html#import">how to import a log</a>.
+              </p>
+            </details>
+            <details>
+              <summary>Can I track time here?</summary>
+              <p>
+                Start a timer or add past work. The timer keeps running when you
+                close the panel. Review completed entries with their start and
+                finish times. If you correct the log, refresh the sheet before
+                exporting. See
+                <a href="./support.html#timer">how the timer works</a>.
+              </p>
+            </details>
+            <details>
+              <summary>Can I fill a client’s existing workbook?</summary>
+              <p>
+                Copy the rows into a blank copy of their workbook. Check the
+                column order, codes and totals before sharing. An Excel download
+                creates a fresh workbook. Client Clock doesn’t modify an
+                existing workbook or submit a form.
+              </p>
+            </details>
+            <details>
+              <summary>Where does my information go?</summary>
+              <p>
+                The formatter runs in your browser. Private notes, timer rates
+                and revision names stay out of client sheets. You can keep a
+                local copy in History for 90 days. Read
+                <a href="./privacy.html">how local data is stored</a>.
+              </p>
+            </details>
+            <details>
+              <summary>Is there a Chrome extension?</summary>
+              <p>
+                Client Clock runs in Chrome’s side panel or a full tab. The
+                extension is being prepared for the Chrome Web Store. You can
+                compare the <a href="#example">two fictional sheets</a> here
+                without installing anything.
+              </p>
+            </details>
+          </div>
+        </section>
+      </main>
+      <footer>
+        <a class="brand" href="./index.html"
+          ><img src="./mark.svg" alt="" width="34" height="34" />Client Clock</a
+        >
+        <small>By Atlas Software</small>
+        <nav aria-label="Footer">
+          <a href="./support.html">Help</a
+          ><a href="./privacy.html">Privacy policy</a
+          ><a href="./terms.html">Terms &amp; refunds</a
+          ><a href="mailto:tobrien6@gmail.com?subject=Client%20Clock"
+            >Contact</a
+          >
+        </nav>
+      </footer>
+    </div>
+  </body>
+</html>

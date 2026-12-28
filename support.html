@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="referrer" content="no-referrer" />
+    <title>Getting started and support · Client Clock</title>
+    <meta
+      name="description"
+      content="Walk through a sample, open the Chrome side panel, fix a time log and review billing or storage questions."
+    />
+    <link rel="icon" href="./mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+    <link
+      rel="canonical"
+      href="https://tobrien6.github.io/client-clock-pages/support.html"
+    />
+    <meta property="og:type" content="website" />
+    <meta
+      property="og:title"
+      content="Getting started and support · Client Clock"
+    />
+    <meta
+      property="og:description"
+      content="Turn your time log into a client timesheet. Trace every hour, check billing codes and export reviewed rows from Chrome."
+    />
+    <meta
+      property="og:url"
+      content="https://tobrien6.github.io/client-clock-pages/support.html"
+    />
+    <meta
+      property="og:image"
+      content="https://tobrien6.github.io/client-clock-pages/preview.png"
+    />
+    <meta property="og:image:alt" content="Client Clock by Atlas Software" />
+    <meta name="theme-color" content="#5442b7" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrapper">
+      <header>
+        <a class="brand" href="./index.html"
+          ><img src="./mark.svg" alt="" width="34" height="34" />Client Clock</a
+        >
+        <nav aria-label="Main">
+          <a href="./index.html#plans">Plans</a
+          ><a aria-current="page" href="./support.html">Help</a
+          ><a href="./privacy.html">Privacy</a>
+        </nav>
+      </header>
+      <main id="main" class="article">
+        <h1>Prepare your first sheet.</h1>
+        <p class="intro">
+          Start with a fictional week. You’ll see how twelve time entries become
+          five rows for one client.
+        </p>
+        <div class="actions">
+          <a class="cta" href="./index.html#example"
+            >See the Northline example</a
+          ><a href="#contact">Contact support</a>
+        </div>
+        <p>
+          <a href="#import">Import</a> · <a href="#timer">Timer</a> ·
+          <a href="#review">Review</a> · <a href="#format">Client format</a> ·
+          <a href="#export">Export</a> · <a href="#history">History</a> ·
+          <a href="#recovery">Recovery</a>
+        </p>
+        <h2 id="sample">Check the example</h2>
+        <p>
+          On the <a href="./index.html#example">example sheet</a>, switch
+          between Original and Corrected. Wednesday gains 18 minutes and Friday
+          loses 18 minutes. Both versions still add up to 7.50 hours. Select
+          Monday’s hours to see the source entries.
+        </p>
+        <p>
+          When you have the extension, choose
+          <strong>Try a sample week</strong> to repeat this check yourself.
+        </p>
+        <ol>
+          <li>
+            Open Northline’s first week. Choose <strong>Assign details</strong>,
+            enter <strong>OPS-08</strong> for Handoff and choose
+            <strong>Apply to sheet</strong>.
+          </li>
+          <li>
+            Check the total of <strong>7.50 hours</strong>. Three entries belong
+            to Fieldwork. Another 30 minutes are internal.
+          </li>
+          <li>
+            Select Monday’s hour to see three 20-minute entries. Their sum is
+            exactly one hour. Converting each separately to 0.33 would produce
+            0.99.
+          </li>
+          <li>
+            Compare your result with the
+            <a href="./northline.csv" download="Northline-original.csv"
+              >original sample CSV</a
+            >. Choose <strong>Preview Pro comparison</strong> to see how moving
+            18 minutes from Friday to Wednesday changes the rows. Exporting is
+            free. Select <strong>Import my log</strong> to begin your own sheet.
+          </li>
+        </ol>
+        <h2 id="install">Open the side panel</h2>
+        <p>
+          The extension is in pre-release. Once installed, use Chrome’s
+          Extensions menu to pin Client Clock. Select its clock icon to open it
+          beside your spreadsheet. You need Chrome 116 or newer.
+        </p>
+        <p>
+          <strong>Open full workspace</strong> copies your import settings or
+          review into a tab. The two drafts can change independently. Both views
+          share the timer and saved formats. Back up your formats before
+          removing the extension.
+        </p>
+        <h2 id="import">Bring in your own log</h2>
+        <p>
+          Use <strong>Choose CSV or TSV</strong> or <strong>Paste rows</strong>.
+          Include headings and one person’s detailed entries. Supply work dates,
+          durations, clients, projects and billing status where possible. Export
+          an Excel workbook to CSV or paste its cells. Split large logs by
+          period to stay within 10 MB, 50,000 entries, 256 columns and two
+          million cells. If a paste fails, correct the text in the open box and
+          select <strong>Check rows</strong> again.
+        </p>
+        <ul>
+          <li>
+            <strong>Check the source.</strong> Under
+            <strong>Column mapping</strong>, verify the date order, duration
+            column and unit against a familiar row. Decimal hours of 1.30 mean 1
+            hour 18 minutes. A clock duration of 1:30 means 1 hour 30 minutes.
+          </li>
+          <li>
+            <strong>Two hours columns?</strong> If a log contains both gross and
+            approved or billable hours, choose the column you intend to use.
+            Fill missing billable hours in the source or explicitly choose
+            another duration. A blank billable cell is not an approval to
+            invoice gross hours.
+          </li>
+          <li>
+            <strong>Only have start and end times?</strong> Match them under
+            <strong>Times, IDs and optional fields</strong> and confirm the
+            calculation. Breaks count. An earlier finish without an end date
+            means the next day. Without UTC offsets the calculation assumes a
+            fixed offset. Include both offsets across a clock change.
+          </li>
+          <li>
+            <strong>Check who and what counts.</strong> Map Staff to
+            <strong>Person</strong> and Billing status to
+            <strong>Billable</strong>. Translate unfamiliar values to
+            <strong>Billable</strong> or <strong>Internal</strong>. Confirm
+            missing statuses only when every affected entry should count.
+            Separate different people’s logs.
+          </li>
+          <li>
+            <strong>Last week’s mapping differs.</strong> Check the client and
+            dates, then compare the duration sources and totals. Choose
+            <strong>Use saved mapping</strong> or
+            <strong>Keep current mapping</strong>. If headings changed, check
+            the columns manually. The saved output layout controls what the
+            client sees.
+          </li>
+        </ul>
+        <h2 id="timer">Track time or correct an entry</h2>
+        <p>
+          Choose <strong>Start a timer</strong>, enter the client and project,
+          then select <strong>Start timer</strong>. A private USD rate is
+          optional for billable work. Use up to two decimal places.
+          <strong>Switch</strong> lets you start another project as the last one
+          ends. Closing the panel leaves the timer running. You can stop it from
+          the elapsed time bar when you return.
+        </p>
+        <p>
+          Use <strong>Add time</strong> for missed work. For an overlap, check
+          the conflicting project and times beside the form. If another view
+          edits the same entry, compare it with your draft before choosing
+          <strong>Load saved entry</strong> or <strong>Keep my draft</strong>.
+        </p>
+        <p>
+          Filter the log and choose <strong>Review timesheet</strong>. Only
+          completed entries matching the filters go to review. Timer durations
+          use elapsed seconds, even across clock changes. If the log changes
+          after review, choose <strong>Refresh from timer</strong>. Check the
+          updated hours in your current format before exporting.
+        </p>
+        <p>
+          Dates filter by the start of each shift. For work that began the
+          previous night, include that start date and check both dates. To widen
+          a filtered review, return to Timer and adjust its filters. If the
+          clock repeats an hour, select the occurrence that matches your
+          records. When traveling, check the recorded time offset before saving
+          an edit.
+        </p>
+        <h2 id="review">Review the hours</h2>
+        <p>
+          Select the client name to switch clients or adjust the period. Each
+          client keeps its dates, exclusions and review choices while this
+          import is open. <strong>Source columns</strong> reopens a file’s
+          settings. A change to imported entries requires fresh checks.
+        </p>
+        <ul>
+          <li>
+            <strong>Hours look wrong?</strong> Select an hours figure to trace
+            its source. <strong>Check hours</strong> shows exclusions, contract
+            rounding and decimal precision separately. Nonbillable time starts
+            excluded. If you include it, verify the amount before export.
+          </li>
+          <li>
+            <strong>Review flagged time.</strong> Use
+            <strong>Resolve entries</strong>. Check the dates, duplicate entries
+            and any shared minutes. Exclude time with a private reason.
+            Remaining overlaps are checked again. Choose
+            <strong>Accept this overlap</strong> or
+            <strong>Confirm daily total</strong> only after verifying the work.
+          </li>
+          <li>
+            <strong>A short entry shows zero.</strong> Choose
+            <strong>Adjust hours precision</strong>. Use more decimal places or
+            group entries if your client allows it. Apply contract rounding only
+            to time you know is unrounded.
+          </li>
+        </ul>
+        <h2 id="format">Match the client’s sheet</h2>
+        <p>
+          <strong>Hours checked · default layout</strong> means the hours passed
+          review. Check the client’s required columns separately. Choose
+          <strong>Match client headings</strong>, paste the heading row and
+          select <strong>Match headings</strong>. In
+          <strong>Client format → Projects</strong>, verify the public labels
+          and codes. Project names appear as entered unless you supply labels.
+          If you change how codes are matched, check which names will appear on
+          the sheet. Use <strong>Review expired code</strong> to check the first
+          affected date with your client.
+        </p>
+        <p>
+          For a chronological log, set <strong>One row for each</strong> to
+          <strong>Time entry</strong> under <strong>Hours</strong>. Sort by
+          <strong>Start time</strong> and add start time, end date and end time
+          under <strong>Columns</strong>. Overnight work stays on the start date
+          by default. For exact, continuous intervals, choose
+          <strong>Split at midnight</strong> and include both dates in the
+          period. Only entries that start in the period are selected. Per-entry
+          rounding rounds the original shift once, then allocates the result
+          across the dates in proportion to the time worked.
+        </p>
+        <p>
+          <strong>Apply to sheet</strong> updates the draft. Choose
+          <strong>Save reusable format</strong> to keep the layout, source
+          mapping and billing translations for future imports. When starting a
+          new sheet, check the list of unsaved client formats before discarding
+          changes. In <strong>Saved → Formats</strong>,
+          <strong>Roll back</strong>
+          previews the previous distinct format. Reopen the log to use it.
+        </p>
+        <p>
+          For a different name on files and printouts, set
+          <strong>Public client name</strong> in the Columns tab. Also check
+          project labels, fixed values and summaries for private wording.
+        </p>
+        <h2 id="export">Copy, download or print</h2>
+        <p>
+          On a narrow screen, use <strong>Exact column preview</strong> to check
+          the order. Choose <strong>Jump to date</strong> to find a workday. In
+          <strong>Export timesheet</strong>, verify the client, total, format
+          and first public row. Copy rows without headers into the first empty
+          cell of a matching table. For leading zeros, use Excel or set the
+          destination column to text first.
+        </p>
+        <p>
+          For a portal, open <strong>Copy one row at a time</strong>.
+          <strong>Copy and advance</strong> copies the current row, then shows
+          the next one. Enter a row number and choose <strong>Go</strong> to
+          return. If the browser blocks the clipboard, select and copy the text
+          in the manual box before changing rows. You submit the sheet yourself.
+        </p>
+        <p>
+          CSV and Excel include headings. Only
+          <strong>Print / PDF</strong> includes a total. To make a PDF, check
+          page breaks, disable browser headers and footers and choose
+          <strong>Save as PDF</strong>.
+        </p>
+        <h2 id="history">Find a past sheet</h2>
+        <p>
+          In <strong>Export timesheet</strong>, enter an optional private
+          revision name and choose <strong>Save this sheet to History</strong>.
+          Open <strong>Saved → History</strong> to filter by client, response or
+          date saved. Update the response when you hear from the client. Pro
+          lets you <strong>Compare saved versions</strong> for the same client
+          and period. Use identical columns and precision.
+        </p>
+        <h2 id="recovery">Plans and recovery</h2>
+        <p>
+          Free includes one reusable format and unlimited exports. Pro adds
+          multiple formats and comparisons. Under <strong>Saved → Data</strong>,
+          download a private backup before restoring another one. On Free, pick
+          one client and check which format and rollback copy would be replaced.
+          The other clients remain in your backup. Keep separate copies of
+          sheets you need beyond the 90-day history period.
+        </p>
+        <p>
+          In Client Clock, select Free or Pro. Choose Restore purchase with the
+          email you used at checkout. Follow the provider’s sign-in link, then
+          refresh the account. Select Manage subscription to update your payment
+          method or cancel. Disconnecting a device and uninstalling the
+          extension do not cancel billing.
+        </p>
+        <p>See the <a href="./terms.html">subscription and refund terms</a>.</p>
+        <h2 id="contact">Contact support</h2>
+        <p>
+          Email
+          <a href="mailto:tobrien6@gmail.com?subject=Client%20Clock%20support"
+            >tobrien6@gmail.com</a
+          >
+          at Atlas Software. Include the browser version, the step that failed
+          and a fictional row that reproduces it. Remove personal details from
+          screenshots. Never share checkout URLs, account credentials or live
+          client files.
+        </p>
+        <p>
+          Read the
+          <a href="./privacy.html">local storage and privacy guide</a> before
+          clearing data.
+        </p>
+      </main>
+      <footer>
+        <a class="brand" href="./index.html"
+          ><img src="./mark.svg" alt="" width="34" height="34" />Client Clock</a
+        >
+        <small>By Atlas Software</small>
+        <nav aria-label="Footer">
+          <a href="./support.html">Help</a
+          ><a href="./privacy.html">Privacy policy</a
+          ><a href="./terms.html">Terms &amp; refunds</a
+          ><a href="mailto:tobrien6@gmail.com?subject=Client%20Clock"
+            >Contact</a
+          >
+        </nav>
+      </footer>
+    </div>
+  </body>
+</html>
